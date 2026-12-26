@@ -117,6 +117,24 @@ class CourtScheduleTest extends TestCase
 
         $this->actingAs($user)
             ->get(route('bookings.create', $court))
-            ->assertStatus(200);
+            ->assertStatus(200)
+            ->assertSee($court->name)
+            ->assertSee('Buat Booking')
+            ->assertSee('Booking Saya');
+    }
+
+    public function test_public_venue_show_links_available_courts_to_booking_page(): void
+    {
+        $venue = Venue::factory()->create(['status' => 'active']);
+        $court = Court::factory()->create([
+            'venue_id' => $venue->id,
+            'status' => 'available',
+            'name' => 'Lapangan Futsal Alpha',
+        ]);
+
+        $this->get(route('venues.show', $venue))
+            ->assertStatus(200)
+            ->assertSee('Lapangan Futsal Alpha')
+            ->assertSee(route('bookings.create', $court));
     }
 }

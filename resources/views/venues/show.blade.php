@@ -63,6 +63,12 @@
                                 <p class="text-indigo-600 font-semibold text-sm">
                                     Rp {{ number_format($court->price_per_hour, 0, ',', '.') }} / jam
                                 </p>
+                                <div class="mt-3 pt-3 border-t border-gray-100">
+                                    <a href="{{ route('bookings.create', $court) }}"
+                                       class="inline-flex items-center px-3 py-1.5 bg-indigo-600 text-white rounded-md text-xs font-medium hover:bg-indigo-700 transition">
+                                        Booking Lapangan
+                                    </a>
+                                </div>
                             </div>
                         @endforeach
                     </div>

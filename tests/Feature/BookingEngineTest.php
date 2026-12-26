@@ -318,11 +318,23 @@ class BookingEngineTest extends TestCase
 
         $this->actingAs($owner)
             ->get(route('bookings.index'))
-            ->assertStatus(200);
+            ->assertStatus(200)
+            ->assertSee($booking->booking_code)
+            ->assertSee('Booking Saya');
+
+        $booking->statusHistories()->create([
+            'changed_by' => $owner->id,
+            'status' => 'pending',
+            'note' => 'Booking created',
+            'created_at' => now(),
+        ]);
 
         $this->actingAs($owner)
             ->get(route('bookings.show', $booking))
-            ->assertStatus(200);
+            ->assertStatus(200)
+            ->assertSee($booking->booking_code)
+            ->assertSee('Riwayat Status')
+            ->assertSee('Booking created');
 
         $this->actingAs($otherUser)
             ->get(route('bookings.show', $booking))

@@ -31,7 +31,7 @@ class CourtScheduleController extends Controller
         ]);
     }
 
-    public function create(Court $court, Request $request): View|JsonResponse
+    public function create(Court $court, Request $request): View
     {
         $this->ensureBookable($court);
 
@@ -42,16 +42,7 @@ class CourtScheduleController extends Controller
         $date = $validated['date'] ?? now()->toDateString();
         $slots = $this->availabilityService->getSlots($court, $date);
 
-        // ponytail: remove JSON fallback once P07-J8 adds resources/views/bookings/create.blade.php
-        if (view()->exists('bookings.create')) {
-            return view('bookings.create', compact('court', 'date', 'slots'));
-        }
-
-        return response()->json([
-            'court_id' => $court->id,
-            'date' => $date,
-            'slots' => $slots,
-        ]);
+        return view('bookings.create', compact('court', 'date', 'slots'));
     }
 
     private function ensureBookable(Court $court): void

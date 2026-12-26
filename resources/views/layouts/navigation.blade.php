@@ -19,6 +19,11 @@
                         {{ __('Daftar Venue') }}
                     </x-nav-link>
                     @auth
+                        @if (Auth::user()->role !== 'admin')
+                            <x-nav-link :href="route('bookings.index')" :active="request()->routeIs('bookings.*')">
+                                {{ __('Booking Saya') }}
+                            </x-nav-link>
+                        @endif
                         @if (Auth::user()->role === 'admin')
                             <x-nav-link :href="route('admin.venues.index')" :active="request()->routeIs('admin.venues.*')">
                                 {{ __('Kelola Venue') }}
@@ -91,6 +96,11 @@
                 {{ __('Daftar Venue') }}
             </x-responsive-nav-link>
             @auth
+                @if (Auth::user()->role !== 'admin')
+                    <x-responsive-nav-link :href="route('bookings.index')" :active="request()->routeIs('bookings.*')">
+                        {{ __('Booking Saya') }}
+                    </x-responsive-nav-link>
+                @endif
                 @if (Auth::user()->role === 'admin')
                     <x-responsive-nav-link :href="route('admin.venues.index')" :active="request()->routeIs('admin.venues.*')">
                         {{ __('Kelola Venue') }}

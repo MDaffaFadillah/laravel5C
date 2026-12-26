@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreBookingRequest;
 use App\Models\Booking;
 use App\Services\BookingService;
-use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
@@ -13,7 +12,7 @@ use Illuminate\View\View;
 
 class BookingController extends Controller
 {
-    public function index(Request $request): View|JsonResponse
+    public function index(Request $request): View
     {
         $bookings = $request->user()
             ->bookings()
@@ -22,12 +21,7 @@ class BookingController extends Controller
             ->latest('start_time')
             ->paginate(10);
 
-        // ponytail: remove JSON fallback once P07-J8 adds resources/views/bookings/index.blade.php
-        if (view()->exists('bookings.index')) {
-            return view('bookings.index', compact('bookings'));
-        }
-
-        return response()->json($bookings);
+        return view('bookings.index', compact('bookings'));
     }
 
     public function store(StoreBookingRequest $request, BookingService $bookingService): RedirectResponse
@@ -39,18 +33,13 @@ class BookingController extends Controller
             ->with('success', 'Booking berhasil dibuat.');
     }
 
-    public function show(Booking $booking): View|JsonResponse
+    public function show(Booking $booking): View
     {
         Gate::authorize('view', $booking);
 
         $booking->load(['court.venue', 'statusHistories.changedBy']);
 
-        // ponytail: remove JSON fallback once P07-J8 adds resources/views/bookings/show.blade.php
-        if (view()->exists('bookings.show')) {
-            return view('bookings.show', compact('booking'));
-        }
-
-        return response()->json($booking);
+        return view('bookings.show', compact('booking'));
     }
 
     public function cancel(Request $request, Booking $booking, BookingService $bookingService): RedirectResponse
