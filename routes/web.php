@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\Admin\CourtController;
 use App\Http\Controllers\Admin\VenueController;
+use App\Http\Controllers\BookingController;
+use App\Http\Controllers\CourtScheduleController;
 use App\Http\Controllers\PeriodeController;
 use App\Http\Controllers\PraktikumController;
 use App\Http\Controllers\ProdiController;
@@ -15,12 +17,19 @@ Route::get('/', function () {
 
 Route::get('/venues', [PublicVenueController::class, 'index'])->name('venues.index');
 Route::get('/venues/{venue}', [PublicVenueController::class, 'show'])->name('venues.show');
+Route::get('/courts/{court}/availability', [CourtScheduleController::class, 'availability'])->name('courts.availability');
 
 Route::get('/dashboard', function () {
     return view('dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
+    Route::get('/courts/{court}/book', [CourtScheduleController::class, 'create'])->name('bookings.create');
+    Route::get('/bookings', [BookingController::class, 'index'])->name('bookings.index');
+    Route::post('/bookings', [BookingController::class, 'store'])->name('bookings.store');
+    Route::get('/bookings/{booking}', [BookingController::class, 'show'])->name('bookings.show');
+    Route::patch('/bookings/{booking}/cancel', [BookingController::class, 'cancel'])->name('bookings.cancel');
+
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
